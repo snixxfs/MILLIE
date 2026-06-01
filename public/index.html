@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MILLIE — AI-Powered Creator Second Brain</title>
+  <!-- Google Fonts: Playfair Display (Serif) and Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    
+    <!-- LEFT SIDEBAR (Desktop Workspace) -->
+    <aside class="sidebar">
+      <div class="brand" data-tab="landing" style="cursor: pointer;">
+        <div class="logo-mark">M</div>
+        <h2>MILLIE</h2>
+      </div>
+      
+      <div class="nav-group-label">Capture</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="label">Knowledge Library</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label">Publishing Studio</div>
+      <nav class="nav-menu">
+        <button class="nav-item" data-tab="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="label">Telegram Studio</span>
+        </button>
+        <button class="nav-item" data-tab="generator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span class="label">Content Generator</span>
+        </button>
+        <button class="nav-item" data-tab="scheduler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="label">Scheduler Queue</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label">System</div>
+      <nav class="nav-menu">
+        <button class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="label">Settings</span>
+        </button>
+        <button class="nav-item" data-tab="landing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" y1="22" x2="4" y2="15"></line>
+          </svg>
+          <span class="label">Manifesto / Welcome</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Designed by <strong>Ayush Kulkarni</strong></span>
+      </div>
+    </aside>
+
+    <!-- BOTTOM TAB BAR (Mobile Viewport) -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item active" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span class="label">Library</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="label">Studio</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="scheduler">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="label">Queue</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- MAIN APP SCREEN -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="page-title">
+          <h1 id="screen-title-text">Knowledge Library</h1>
+          <p class="muted" id="screen-subtitle-text">Sync bookmarks, upload images/PDFs, and search semantically</p>
+        </div>
+        <div class="header-actions">
+          <div class="theme-badge" id="active-theme-pill">Warm Stone</div>
+        </div>
+      </header>
+
+      <!-- PANES / VIEWS -->
+      <div class="view-panes">
+        
+        <!-- 0. STARTUP MANIFESTO VIEW (Bespoke Editorial Welcome) -->
+        <section id="pane-landing" class="pane">
+          <div class="landing-container">
+            <!-- Hero section -->
+            <header class="landing-hero">
+              <span class="hero-badge">Designed & Engineered by Ayush Kulkarni</span>
+              <h1>MILLIE</h1>
+              <h2>Captured knowledge, elegantly expressed.</h2>
+              <p class="hero-desc">An editorial workspace designed for serious product creators. Seamlessly compile documents, screenshots, bookmarks, and transcripts into a local semantic vector database, then build and schedule perfectly curated content.</p>
+              <div class="hero-actions">
+                <button class="btn-primary-glow" id="btn-enter-workspace">Launch Library Workspace</button>
+                <a href="#manifesto-details" class="btn-secondary-outline">Read the Manifesto</a>
+              </div>
+            </header>
+
+            <!-- Flow -->
+            <section class="landing-section" id="manifesto-details">
+              <h3 class="section-title">The Three Pillars</h3>
+              <div class="workflow-flow-grid">
+                <div class="workflow-step">
+                  <div class="step-num">I</div>
+                  <h4>Capture</h4>
+                  <p class="muted">Drag screenshots, feed raw PDFs, or import Twitter timelines directly into your local database.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                  <div class="step-num">II</div>
+                  <h4>Synthesize</h4>
+                  <p class="muted">Local OCR pipelines extract text. RAG semantic search indexes concepts instantly.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                  <div class="step-num">III</div>
+                  <h4>Distribute</h4>
+                  <p class="muted">Draft contextual layouts, schedule posts, and queue content directly to Telegram.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Capability Columns -->
+            <section class="landing-section">
+              <h3 class="section-title">Capabilities</h3>
+              <div class="features-flex-grid">
+                
+                <div class="feature-card">
+                  <svg class="feat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                  <h4>Universal Ingestion</h4>
+                  <p class="muted">Fully processes screenshots, local notes, PDFs, Instagram links, and Telegram forwards. Zero configuration required.</p>
+                </div>
+                
+                <div class="feature-card">
+                  <svg class="feat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <h4>Semantic Brain Mapping</h4>
+                  <p class="muted">Calculates vector cosine similarity locally in SQLite. Ask MILLIE queries using raw human concepts, not keywords.</p>
+                </div>
+                
+                <div class="feature-card">
+                  <svg class="feat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                  <h4>Publication Studio</h4>
+                  <p class="muted">Design, edit, and proof your next newsletter, thread, or post within a highly refined mock terminal preview.</p>
+                </div>
+
+                <div class="feature-card">
+                  <svg class="feat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <h4>Autonomous Dispatch</h4>
+                  <p class="muted">Define specific release timelines. The background workers safely distribute content on schedule.</p>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- Manifesto CTA Block -->
+            <section class="landing-cta-block">
+              <h3>Take back control of your creative output.</h3>
+              <p class="muted">MILLIE is a clean slate workspace designed to run locally, securely, and privately.</p>
+              <button class="btn-primary-glow" id="btn-enter-workspace-cta">Enter Interactive Workspace</button>
+            </section>
+
+            <!-- Footer -->
+            <footer class="landing-footer muted">
+              <p>Designed and maintained by <strong>Ayush Kulkarni</strong>.</p>
+              <p>© 2026 MILLIE. Rebranded open source software under MIT License.</p>
+            </footer>
+          </div>
+        </section>
+        
+        <!-- 1. KNOWLEDGE LIBRARY VIEW -->
+        <section id="pane-library" class="pane active">
+          <div class="grid-2col">
+            <!-- Left Side: Ingest panel -->
+            <div class="card ingest-card">
+              <div class="section-head">
+                <h3>Ingest Content</h3>
+                <span class="pill">OCR PIPELINE ON</span>
+              </div>
+              <p class="muted">Upload image assets, documents, notes, or synchronize text arrays.</p>
+              
+              <!-- File Drag and Drop -->
+              <div class="drop-zone" id="drop-zone-file">
+                <svg class="drop-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Drag file here or click to browse</p>
+                <span class="muted" style="font-size: 0.78rem;">PNG, JPG, PDF supported</span>
+                <input type="file" id="ingest-file-input" style="display: none;" accept="image/*,application/pdf">
+              </div>
+
+              <!-- Quick Link Ingest -->
+              <div class="link-ingest-form">
+                <label for="ingest-link">Instagram URL Ingestion</label>
+                <div class="row">
+                  <input type="text" id="ingest-link" placeholder="Paste post link here...">
+                  <button id="btn-ingest-link">Ingest</button>
+                </div>
+              </div>
+              
+              <!-- Sync Timeline Section -->
+              <div class="extension-sync-simulate">
+                <label for="bookmarks-sync-json">Direct Timeline Sync</label>
+                <p class="muted">Paste X/Reddit timeline JSON export dump to sync into SQLite database.</p>
+                <textarea id="bookmarks-sync-json" rows="3" placeholder="Paste bookmark JSON array..."></textarea>
+                <button id="btn-bookmarks-sync">Sync Assets</button>
+              </div>
+            </div>
+
+            <!-- Right Side: Search and Knowledge Grid -->
+            <div class="library-grid-panel">
+              <div class="card search-card">
+                <div class="search-bar-row">
+                  <input type="text" id="library-search-input" placeholder="Ask MILLIE: 'discipline hooks' or 'Show all startup frameworks'...">
+                  <button id="btn-search-query">Ask Brain</button>
+                </div>
+                <div class="search-mode-indicator muted" id="search-mode-text">
+                  Showing all assets in Library
+                </div>
+              </div>
+
+              <!-- List of Knowledge items -->
+              <div class="knowledge-feed" id="knowledge-feed-container">
+                <div class="loading-state">
+                  <span class="spinner"></span>
+                  <p>Retrieving library records...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TELEGRAM STUDIO VIEW -->
+        <section id="pane-studio" class="pane">
+          <div class="grid-2col">
+            <!-- Left Panel: Parameters -->
+            <div class="card studio-inputs">
+              <div class="section-head">
+                <h3>Telegram Studio</h3>
+              </div>
+              <p class="muted">Ground creative text generation directly inside your SQLite semantic vectors.</p>
+              
+              <div class="control-group">
+                <label for="studio-prompt">AI Generation Instructions</label>
+                <textarea id="studio-prompt" rows="5" placeholder="e.g. Generate 5 Telegram posts about mental discipline from my saved knowledge..."></textarea>
+              </div>
+
+              <div class="control-group">
+                <label for="studio-type">Format Output Style</label>
+                <select id="studio-type">
+                  <option value="post">Standard Telegram Channel Post</option>
+                  <option value="carousel">Telegram Slide-Carousel Outline</option>
+                  <option value="thread">Telegram Message-by-Message Thread</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <button id="btn-studio-generate" style="width: 100%;">Generate Draft</button>
+              </div>
+            </div>
+
+            <!-- Right Panel: Elegant Mock Telegram Preview -->
+            <div class="telegram-preview-panel">
+              <div class="telegram-phone">
+                <div class="phone-header">
+                  <svg class="phone-back-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <div class="chat-info">
+                    <strong>MILLIE Studio Bot</strong>
+                    <span>bot review</span>
+                  </div>
+                  <svg class="phone-more-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </div>
+                <div class="phone-chat-body" id="telegram-preview-body">
+                  <div class="tg-bubble-received">
+                    <p class="muted">Write instructions and click "Generate Draft" to populate this live feed.</p>
+                  </div>
+                </div>
+                <div class="phone-footer-actions">
+                  <button class="btn-publish-now" id="btn-tg-publish">Publish Directly</button>
+                  <button class="btn-add-queue secondary" id="btn-tg-queue">Add to Queue</button>
+                  <button class="btn-schedule-post ghost" id="btn-tg-schedule-modal">Schedule Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CONTENT GENERATOR VIEW -->
+        <section id="pane-generator" class="pane">
+          <div class="card generator-card">
+            <div class="section-head">
+              <h3>Creator Content Generator</h3>
+            </div>
+            <p class="muted">Structure long-form articles, newsletters, viral threads, or scripts grounded in your brain's vector memories.</p>
+            
+            <div class="control-group">
+              <label for="gen-topic">Vector Target Topic</label>
+              <input type="text" id="gen-topic" placeholder="e.g. startup scaling frameworks, dopamine hooks...">
+            </div>
+
+            <div class="control-group">
+              <label for="gen-style">Output Template</label>
+              <select id="gen-style">
+                <option value="twitter">Viral Twitter / X Thread</option>
+                <option value="newsletter">Weekly Creator Newsletter Outline</option>
+                <option value="script">Short-form Video Hook & Script</option>
+              </select>
+            </div>
+
+            <button id="btn-gen-grounded" style="width: 100%;">Assemble Grounded Draft</button>
+
+            <div class="generator-output-container hidden" id="gen-output-box">
+              <div class="section-head">
+                <h4>Generated Draft</h4>
+                <button class="ghost" id="btn-copy-gen" style="padding: 4px 10px; font-size: 0.76rem;">Copy to Clipboard</button>
+              </div>
+              <div class="output-text" id="gen-output-content"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. SCHEDULER VIEW -->
+        <section id="pane-scheduler" class="pane">
+          <div class="card scheduler-card">
+            <div class="section-head">
+              <h3>Distribution posting queue</h3>
+              <span class="pill" id="queue-count-badge">0 items pending</span>
+            </div>
+            <p class="muted">Verify, delete, or manually approve scheduled releases queued for publication.</p>
+
+            <div class="timeline-container" id="scheduler-timeline">
+              <div class="loading-state">
+                <p>Loading timeline queue...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SETTINGS VIEW -->
+        <section id="pane-settings" class="pane">
+          <div class="grid-2col">
+            <!-- Left Side: API Keys -->
+            <div class="card settings-block">
+              <div class="section-head">
+                <h3>AI Provider Config</h3>
+              </div>
+              
+              <div class="control-group">
+                <label for="settings-provider">Selected AI Provider</label>
+                <select id="settings-provider">
+                  <option value="openrouter">OpenRouter (default)</option>
+                  <option value="openai">OpenAI (direct)</option>
+                  <option value="google">Google Gemini</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="settings-api-key">API Key</label>
+                <input type="password" id="settings-api-key" placeholder="Enter provider API key...">
+              </div>
+
+              <div class="control-group">
+                <label for="settings-chat-model">Chat Model</label>
+                <input type="text" id="settings-chat-model" placeholder="openai/gpt-4o-mini">
+              </div>
+
+              <div class="control-group">
+                <label for="settings-embed-model">Embedding Model</label>
+                <input type="text" id="settings-embed-model" placeholder="google/gemini-embedding-001">
+              </div>
+
+              <button id="btn-save-ai-settings" style="width: 100%;">Save Configuration</button>
+            </div>
+
+            <!-- Right Side: Telegram Bot settings -->
+            <div class="card settings-block">
+              <div class="section-head">
+                <h3>Telegram Bot Integration</h3>
+              </div>
+              
+              <div class="control-group">
+                <label for="settings-tg-token">Bot Token</label>
+                <input type="password" id="settings-tg-token" placeholder="123456789:ABCDefGhIJKlmNoPQRsT...">
+              </div>
+
+              <div class="control-group">
+                <label for="settings-tg-chat-id">Channel ID</label>
+                <input type="text" id="settings-tg-chat-id" placeholder="e.g. @mychannel or -1001234567">
+              </div>
+
+              <div class="control-group">
+                <label for="settings-tg-name">Display Name</label>
+                <input type="text" id="settings-tg-name" placeholder="e.g. Channel Feed">
+              </div>
+
+              <div class="control-group">
+                <label for="settings-tg-type">Type</label>
+                <select id="settings-tg-type">
+                  <option value="channel">Telegram Channel</option>
+                  <option value="group">Telegram Group</option>
+                </select>
+              </div>
+
+              <button id="btn-connect-telegram" style="width: 100%;">Connect & Save Bot</button>
+
+              <div class="connected-channels-list" id="tg-channels-list-container">
+                <!-- Connected channels rendered dynamically -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Themes settings -->
+          <div class="card theme-block">
+            <div class="section-head">
+              <h3>Visual Workspace Customization</h3>
+            </div>
+            <div class="theme-selectors-row">
+              <button class="theme-select-btn active" data-theme="light">Warm Stone Light</button>
+              <button class="theme-select-btn" data-theme="emerald-dark">Emerald Dark</button>
+              <button class="theme-select-btn" data-theme="amber-dark">Amber Dark</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- SCHEDULER POPUP MODAL -->
+  <div class="modal hidden" id="schedule-post-modal">
+    <div class="modal-content">
+      <div class="section-head">
+        <h3>Schedule Content Release</h3>
+      </div>
+      <p class="muted">Select the date and time to release this content automatically to your Telegram channel.</p>
+      
+      <div class="control-group">
+        <label for="schedule-time-input">Release Time</label>
+        <input type="datetime-local" id="schedule-time-input">
+      </div>
+
+      <div class="modal-footer-actions">
+        <button id="btn-modal-cancel" class="secondary">Cancel</button>
+        <button id="btn-modal-confirm">Confirm Release Time</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

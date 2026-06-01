@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "MILLIE",
+  "version": "1.0.0",
+  "description": "MILLIE — AI-powered creator second brain: Capture screenshots, PDFs, bookmarks, notes and publish directly to Telegram.",
+  "permissions": ["storage", "unlimitedStorage", "activeTab", "sidePanel", "scripting"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://www.reddit.com/*",
+    "https://old.reddit.com/*",
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "icons": {
+    "16": "assets/logo_16.png",
+    "32": "assets/logo_32.png",
+    "48": "assets/logo_48.png",
+    "128": "assets/logo_128.png"
+  },
+  "action": {
+    "default_title": "BookmarkBrain",
+    "default_icon": {
+      "16": "assets/logo_16.png",
+      "32": "assets/logo_32.png",
+      "48": "assets/logo_48.png",
+      "128": "assets/logo_128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/i/bookmarks*",
+        "https://twitter.com/i/bookmarks*",
+        "https://www.reddit.com/user/*/saved*",
+        "https://old.reddit.com/user/*/saved*"
+      ],
+      "js": ["content/bookmarks-scraper.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "options_page": "options/options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
+  }
+}

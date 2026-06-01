@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookmarkBrain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./sidepanel.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar glass">
+        <div class="brand">
+          <img class="brand-mark" src="../assets/logo_48.png" alt="BookmarkBrain" />
+          <div>
+            <h1>BookmarkBrain</h1>
+            <p class="sub">Saved-content intelligence for X + Reddit</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="font-size-toggle" title="Font size">
+            <button id="font-small" class="font-btn" type="button" aria-label="Small font">A</button>
+            <button id="font-medium" class="font-btn active" type="button" aria-label="Medium font">A</button>
+            <button id="font-large" class="font-btn" type="button" aria-label="Large font">A</button>
+          </div>
+          <button id="open-options" class="settings-cta">Settings</button>
+        </div>
+      </header>
+
+      <section class="glass card">
+        <div class="section-head">
+          <h2>Sync</h2>
+          <span id="provider-pill" class="pill">provider</span>
+        </div>
+        <div class="metrics">
+          <article class="metric">
+            <p>Indexed</p>
+            <strong id="bookmark-count-number">0</strong>
+          </article>
+          <article class="metric">
+            <p>Status</p>
+            <strong class="status-value">
+              <span id="sync-indicator" class="sync-indicator" aria-hidden="true"></span>
+              <span id="sync-state-word">Idle</span>
+            </strong>
+            <span id="sync-phase-line" class="metric-note">Ready to sync</span>
+          </article>
+        </div>
+        <div class="row">
+          <button id="start-sync">Start Sync</button>
+          <button id="stop-sync" class="secondary">Stop</button>
+          <button id="refresh-state" class="ghost">Refresh</button>
+        </div>
+        <p id="sync-helper-text" class="sync-tip" aria-live="polite">
+          Open your X bookmarks or Reddit saved tab, then start sync to pull saved items into BookmarkBrain.
+        </p>
+        <details class="collapsible">
+          <summary>Sync details</summary>
+          <div class="collapsible-body">
+            <p id="sync-status" class="sync-line" role="status" aria-live="polite">Checking status...</p>
+            <p id="embedding-progress" class="sync-line">Vectors: 0/0</p>
+            <button id="clear-data" class="danger">Clear Data</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="glass card chat">
+        <div class="section-head">
+          <h2>Ask</h2>
+          <span id="model-pill" class="model-pill">model</span>
+          <span id="chat-mode" class="pill subtle">standby</span>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="chat-form">
+          <label class="sr-only" for="query-input">Ask BookmarkBrain</label>
+          <textarea
+            id="query-input"
+            placeholder="e.g. What did I bookmark about AI agents?"
+            rows="3"
+            required
+          ></textarea>
+          <button id="send-query" class="send-btn" type="submit">Ask BookmarkBrain</button>
+
+          <details class="collapsible">
+            <summary>Advanced settings</summary>
+            <div class="collapsible-body">
+              <div class="quality-controls">
+                <label class="control">
+                  <span>Style</span>
+                  <select id="answer-style">
+                    <option value="brief">Brief</option>
+                    <option value="balanced">Balanced</option>
+                    <option value="deep-dive">Deep-dive</option>
+                  </select>
+                </label>
+                <label class="control">
+                  <span>Max citations</span>
+                  <input id="max-citations" type="number" min="1" max="12" step="1" value="12" />
+                </label>
+              </div>
+              <label class="quality-toggle">
+                <input id="include-top-opportunities-risks" type="checkbox" />
+                <span>Include Top 3 Opportunities and Top 3 Risks</span>
+              </label>
+            </div>
+          </details>
+
+          <details class="collapsible">
+            <summary>Saved prompts</summary>
+            <div class="collapsible-body">
+              <div class="prompt-toolbar">
+                <input
+                  id="new-prompt-input"
+                  class="prompt-input"
+                  type="text"
+                  maxlength="140"
+                  placeholder="Add a saved prompt..."
+                />
+                <button id="add-prompt" class="ghost" type="button">Add</button>
+              </div>
+              <div id="quick-prompts" class="quick-prompts"></div>
+            </div>
+          </details>
+        </form>
+
+        <div id="citations" class="citations"></div>
+        <div class="export-actions">
+          <button id="export-markdown" class="ghost" type="button">Export Markdown</button>
+          <button id="export-csv" class="ghost" type="button">Export CSV</button>
+          <button id="share-answer" class="secondary" type="button">Share Answer</button>
+        </div>
+        <div class="support-row">
+          <span>Support BookmarkBrain</span>
+          <div class="support-actions">
+            <a
+              class="support-link support-link-accent"
+              href="https://github.com/agoyel25/BookmarkBrain"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Star on GitHub
+            </a>
+            <a
+              class="support-link"
+              href="https://buymeacoffee.com/amandev"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Buy Me a Coffee
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./sidepanel.js"></script>
+  </body>
+</html>

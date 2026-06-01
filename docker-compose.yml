@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  second-brain:
+    build: .
+    container_name: creator-second-brain
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persistent storage mapping for SQLite db, file uploads and tokens
+      - ./server/data:/app/server/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Optional: set default Telegram Bot Token if pre-configured
+      # - TELEGRAM_BOT_TOKEN=your_bot_token_here
+    restart: unless-stopped
