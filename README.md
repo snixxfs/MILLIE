@@ -126,5 +126,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 👤 Built & Maintained by
 **Ayush Kulkarni**  
 *Lead Developer & Product Architect of MILLIE*  
-* [GitHub Profile](https://github.com/ayushkulkarni)
-* [LinkedIn](https://linkedin.com/in/ayushkulkarni)
+* [GitHub Profile](https://github.com/snixxfs)
+* [LinkedIn](https://linkedin.com/in/ayushsk)
